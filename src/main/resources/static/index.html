@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Model Viewer</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎮 3D Model Viewer</h1>
+        <p>Загружайте и просматривайте 3D модели в реальном времени</p>
+    </header>
+
+    <div class="main-content">
+        <div class="viewer-section">
+            <div class="viewer-container">
+                <div id="model-viewer"></div>
+                <div class="viewer-controls">
+                    <button id="reset-view">🔄 Сбросить вид</button>
+                    <button id="toggle-rotation">⏸️ Вращение: Выкл</button>
+                </div>
+            </div>
+
+            <div class="model-info">
+                <h2 id="model-name">Добро пожаловать!</h2>
+                <p id="model-description">Загрузите свою первую 3D модель или выберите из списка</p>
+                <div class="model-meta">
+                    <span id="model-type">Формат: GLTF/GLB</span>
+                    <span id="model-size">Макс. размер: 50MB</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="models-list">
+            <h2>📂 Мои модели</h2>
+            <div class="models-controls">
+                <button id="refresh-models">🔄 Обновить список</button>
+            </div>
+
+            <div id="models-container" class="models-scroll">
+                <div class="loading">Загрузка моделей...</div>
+            </div>
+
+            <div class="upload-section">
+                <h3>⬆️ Загрузить новую модель</h3>
+                <form id="upload-form">
+                    <div class="form-group">
+                        <label for="model-name-input">Название модели:</label>
+                        <input type="text" id="model-name-input"
+                               placeholder="Моя 3D модель" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model-description-input">Описание:</label>
+                        <textarea id="model-description-input"
+                                  rows="3"
+                                  placeholder="Описание модели..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model-file">Файл модели:</label>
+                        <input type="file" id="model-file"
+                               accept=".gltf,.glb" required>
+                        <small>Поддерживаются GLTF и GLB файлы (до 50MB)</small>
+                    </div>
+
+                    <button type="submit" class="btn-upload">
+                        📤 Загрузить модель
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>3D Model Viewer • Spring Boot + Three.js • 2024</p>
+    </footer>
+</div>
+
+<script src="/js/model-viewer.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
